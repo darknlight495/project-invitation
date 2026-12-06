@@ -1,0 +1,372 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body class="admin">
+    <section id="adminLogin" style="max-width:420px;margin:10vh auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 10px 40px #0001">
+      <h1>Admin Login</h1><p>Masuk untuk mengelola undangan.</p>
+      <form id="adminLoginForm">
+        <label>Username<input id="adminUsername" autocomplete="username" required></label>
+        <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+        <button type="submit" id="adminLoginButton">Login</button><p id="adminLoginStatus" role="status"></p>
+      </form>
+    </section>
+    <div class="admin-shell" id="adminShell" hidden>
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-mark">W</span>
+                <div>
+                    <strong>Wedding</strong>
+                    <small>Admin Panel</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Navigasi admin">
+                <a class="active" href="#dashboard"><span>⌂</span> Ringkasan</a>
+                <a href="#guest-section"><span>♙</span> Kelola Tamu</a>
+                <a href="#rsvp-section"><span>✓</span> Data RSVP</a>
+            </nav>
+
+            <p class="sidebar-note">Wedding Invitation<br>Management System</p>
+        </aside>
+
+        <main class="admin-main" id="dashboard">
+            <header class="admin-header">
+                <div>
+                    <p class="admin-eyebrow">Wedding Invitation</p>
+                    <h1>Dashboard</h1>
+                </div>
+                <button type="button" class="secondary-button" id="refreshButton">
+                    Muat Ulang
+                </button>
+            </header>
+
+            <div id="dashboardStatus" class="admin-status" role="status"></div>
+            <div id="stats" class="stats-grid"></div>
+
+            <div class="admin-grid" id="guest-section">
+                <section class="card admin-card">
+                    <h2>Tambah Tamu</h2>
+                    <form id="guestForm" class="admin-form">
+                        <label>
+                            Nama tamu
+                            <input id="gname" name="name" placeholder="Contoh: Keluarga Bapak Ahmad" required>
+                        </label>
+                        <label>
+                            Telepon
+                            <input id="phone" name="phone" type="tel" placeholder="Contoh: 081234567890">
+                        </label>
+                        <label>
+                            Kategori
+                            <input id="category" name="category" placeholder="Contoh: Sahabat / Keluarga">
+                        </label>
+                        <button type="submit" id="guestSubmit">Buat Link Undangan</button>
+                    </form>
+                    <div id="linkResult" class="link-result" hidden>
+                        <input id="generatedLink" type="text" readonly aria-label="Link undangan">
+                        <button type="button" class="secondary-button" id="copyLink">Salin</button>
+                    </div>
+                    <p id="linkStatus" class="form-status" role="status"></p>
+                </section>
+
+                <section class="card admin-card">
+                    <h2>Import CSV</h2>
+                    <p class="admin-help">Urutan kolom: Nama, Telepon, Kategori. Baris pertama dapat berupa judul kolom.</p>
+                    <label class="file-label" for="csv">Pilih file CSV</label>
+                    <input type="file" id="csv" accept=".csv,text/csv">
+                    <button type="button" id="import" class="secondary-button">Import Tamu</button>
+                    <p id="impstatus" class="form-status" role="status"></p>
+                </section>
+            </div>
+
+            <section class="card admin-card">
+                <div class="card-heading">
+                    <h2>Daftar Tamu</h2>
+                    <span id="guestCount"></span>
+                </div>
+                <div id="guests" class="table-container"></div>
+            </section>
+
+            <section class="card admin-card" id="rsvp-section">
+                <div class="card-heading">
+                    <h2>Data RSVP</h2>
+                    <span id="rsvpCount"></span>
+                </div>
+                <div id="rsvps" class="table-container"></div>
+            </section>
+        </main>
+    </div>
+
+    
+<script>
+(function () {
+  const API_URL = window.INVITATION_API_URL || 'https://script.google.com/macros/s/AKfycbzm5tY7fGcCipQQrD2BbvgavrQ9H2Ap5hmGsqTGqSPFJ9wWwuj0-rZvZNXkWNfLWYVIsA/exec';
+  window.INVITATION_API_URL = API_URL;
+  window.apiCall = function(action, payload) {
+    return new Promise((resolve, reject) => {
+      const callback = 'gas_cb_' + Math.random().toString(36).slice(2);
+      const timer = setTimeout(() => { cleanup(); reject(new Error('Koneksi API timeout.')); }, 25000);
+      function cleanup(){ clearTimeout(timer); delete window[callback]; script.remove(); }
+      window[callback] = function(result) {
+        cleanup();
+        if (result && result.ok) resolve(result.data);
+        else reject(new Error(result && result.error ? result.error : 'Permintaan gagal.'));
+      };
+      const script = document.createElement('script');
+      const params = new URLSearchParams({ action, callback });
+      if (payload !== undefined) params.set('payload', JSON.stringify(payload));
+      const session = localStorage.getItem('inv_admin_session');
+      if (session) params.set('session', session);
+      script.onerror = () => { cleanup(); reject(new Error('Tidak dapat menghubungi backend Apps Script.')); };
+      script.src = API_URL + '?' + params.toString();
+      document.head.appendChild(script);
+    });
+  };
+  // Compatibility layer for existing google.script.run calls in the invitation UI.
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  window.google.script.run = new Proxy({}, {
+    get(_, method) {
+      if (method === 'withSuccessHandler') return fn => { window.__gasSuccess = fn; return window.google.script.run; };
+      if (method === 'withFailureHandler') return fn => { window.__gasFailure = fn; return window.google.script.run; };
+      return (...args) => {
+        const success = window.__gasSuccess, failure = window.__gasFailure;
+        window.__gasSuccess = window.__gasFailure = null;
+        apiCall(method, args.length ? args[0] : undefined)
+          .then(v => success && success(v))
+          .catch(e => failure ? failure(e) : console.error(e));
+      };
+    }
+  });
+})();
+</script>
+
+<script>
+        const loginForm = document.getElementById('adminLoginForm');
+        const loginStatus = document.getElementById('adminLoginStatus');
+        function showAdmin() {
+          document.getElementById('adminLogin').hidden = true;
+          document.getElementById('adminShell').hidden = false;
+          loadDashboard();
+        }
+        loginForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const btn = document.getElementById('adminLoginButton');
+          btn.disabled = true; loginStatus.textContent = 'Memeriksa akun...';
+          try {
+            const result = await apiCall('login', {
+              username: document.getElementById('adminUsername').value,
+              password: document.getElementById('adminPassword').value
+            });
+            localStorage.setItem('inv_admin_session', result.session);
+            showAdmin();
+          } catch(err) { loginStatus.textContent = err.message; }
+          finally { btn.disabled = false; }
+        });
+        const adminElements = {
+            stats: document.getElementById('stats'),
+            guests: document.getElementById('guests'),
+            rsvps: document.getElementById('rsvps'),
+            guestCount: document.getElementById('guestCount'),
+            rsvpCount: document.getElementById('rsvpCount'),
+            status: document.getElementById('dashboardStatus'),
+            guestForm: document.getElementById('guestForm'),
+            guestSubmit: document.getElementById('guestSubmit'),
+            linkResult: document.getElementById('linkResult'),
+            generatedLink: document.getElementById('generatedLink'),
+            copyLink: document.getElementById('copyLink'),
+            linkStatus: document.getElementById('linkStatus'),
+            csv: document.getElementById('csv'),
+            importButton: document.getElementById('import'),
+            impstatus: document.getElementById('impstatus'),
+            refreshButton: document.getElementById('refreshButton')
+        };
+
+        function escapeHtml(value) {
+            const element = document.createElement('div');
+            element.textContent = value == null ? '' : String(value);
+            return element.innerHTML;
+        }
+
+        function setStatus(message, isError) {
+            adminElements.status.textContent = message;
+            adminElements.status.className =
+                'admin-status' + (isError ? ' error' : message ? ' loading' : '');
+        }
+
+        function table(rows, columns, emptyMessage, linkColumn) {
+            if (!rows || !rows.length) {
+                return '<p class="empty-state">' + escapeHtml(emptyMessage) + '</p>';
+            }
+
+            const head = columns.map(function (column) {
+                return '<th scope="col">' + escapeHtml(column.label) + '</th>';
+            }).join('');
+
+            const body = rows.map(function (row) {
+                const cells = columns.map(function (column) {
+                    const value = row[column.key];
+
+                    if (column.key === linkColumn) {
+                        const safeUrl = escapeHtml(value);
+                        return '<td><a class="table-link" href="' + safeUrl +
+                            '" target="_blank" rel="noopener noreferrer">Buka link</a></td>';
+                    }
+
+                    return '<td>' + escapeHtml(value) + '</td>';
+                }).join('');
+
+                return '<tr>' + cells + '</tr>';
+            }).join('');
+
+            return '<div class="scroll"><table><thead><tr>' + head +
+                '</tr></thead><tbody>' + body + '</tbody></table></div>';
+        }
+
+        function loadDashboard() {
+            setStatus('Memuat data dashboard...', false);
+            adminElements.refreshButton.disabled = true;
+
+            google.script.run
+                .withSuccessHandler(function (data) {
+                    const stats = [
+                        ['Total Tamu', data.total],
+                        ['Sudah RSVP', data.responded],
+                        ['Hadir', data.yes],
+                        ['Tidak Hadir', data.no],
+                        ['Belum RSVP', data.pending]
+                    ];
+
+                    adminElements.stats.innerHTML = stats.map(function (item) {
+                        return '<div class="stat"><b>' + escapeHtml(item[1]) +
+                            '</b><span>' + escapeHtml(item[0]) + '</span></div>';
+                    }).join('');
+
+                    adminElements.guests.innerHTML = table(
+                        data.guests,
+                        [
+                            { key: 'NAME', label: 'Nama' },
+                            { key: 'PHONE', label: 'Telepon' },
+                            { key: 'CATEGORY', label: 'Kategori' },
+                            { key: 'INVITE_URL', label: 'Undangan' }
+                        ],
+                        'Belum ada tamu.',
+                        'INVITE_URL'
+                    );
+
+                    adminElements.rsvps.innerHTML = table(
+                        data.rsvps,
+                        [
+                            { key: 'NAME', label: 'Nama' },
+                            { key: 'ATTENDANCE', label: 'Kehadiran' },
+                            { key: 'PAX', label: 'Jumlah' },
+                            { key: 'MESSAGE', label: 'Ucapan' },
+                            { key: 'SUBMITTED_AT', label: 'Waktu' }
+                        ],
+                        'Belum ada RSVP.'
+                    );
+
+                    adminElements.guestCount.textContent =
+                        data.guests.length + ' tamu';
+                    adminElements.rsvpCount.textContent =
+                        data.rsvps.length + ' tanggapan';
+                    setStatus('', false);
+                    adminElements.refreshButton.disabled = false;
+                })
+                .withFailureHandler(function (error) {
+                    setStatus(error.message || 'Gagal memuat dashboard.', true);
+                    adminElements.refreshButton.disabled = false;
+                })
+                .dashboard();
+        }
+
+        adminElements.guestForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            adminElements.guestSubmit.disabled = true;
+            adminElements.linkStatus.textContent = 'Membuat link undangan...';
+
+            google.script.run
+                .withSuccessHandler(function (url) {
+                    adminElements.generatedLink.value = url;
+                    adminElements.linkResult.hidden = false;
+                    adminElements.linkStatus.textContent = 'Link undangan berhasil dibuat.';
+                    adminElements.guestSubmit.disabled = false;
+                    adminElements.guestForm.reset();
+                    loadDashboard();
+                })
+                .withFailureHandler(function (error) {
+                    adminElements.linkStatus.textContent =
+                        error.message || 'Gagal membuat link undangan.';
+                    adminElements.guestSubmit.disabled = false;
+                })
+                .addGuest({
+                    name: document.getElementById('gname').value,
+                    phone: document.getElementById('phone').value,
+                    category: document.getElementById('category').value
+                });
+        });
+
+        adminElements.copyLink.addEventListener('click', function () {
+            const value = adminElements.generatedLink.value;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(value).then(function () {
+                    adminElements.copyLink.textContent = 'Tersalin';
+                    setTimeout(function () {
+                        adminElements.copyLink.textContent = 'Salin';
+                    }, 1500);
+                });
+                return;
+            }
+
+            adminElements.generatedLink.select();
+            document.execCommand('copy');
+            adminElements.copyLink.textContent = 'Tersalin';
+        });
+
+        adminElements.importButton.addEventListener('click', function () {
+            const file = adminElements.csv.files[0];
+
+            if (!file) {
+                adminElements.impstatus.textContent =
+                    'Pilih file CSV terlebih dahulu.';
+                return;
+            }
+
+            adminElements.importButton.disabled = true;
+            adminElements.impstatus.textContent = 'Mengimport tamu...';
+
+            const reader = new FileReader();
+            reader.onload = function () {
+                google.script.run
+                    .withSuccessHandler(function (count) {
+                        adminElements.impstatus.textContent =
+                            count + ' tamu berhasil diimport.';
+                        adminElements.importButton.disabled = false;
+                        adminElements.csv.value = '';
+                        loadDashboard();
+                    })
+                    .withFailureHandler(function (error) {
+                        adminElements.impstatus.textContent =
+                            error.message || 'Gagal mengimport CSV.';
+                        adminElements.importButton.disabled = false;
+                    })
+                    .importCsv(reader.result);
+            };
+            reader.onerror = function () {
+                adminElements.impstatus.textContent =
+                    'File CSV tidak dapat dibaca.';
+                adminElements.importButton.disabled = false;
+            };
+            reader.readAsText(file);
+        });
+
+        adminElements.refreshButton.addEventListener('click', loadDashboard);
+        if (localStorage.getItem('inv_admin_session')) showAdmin();
+    </script>
+</body>
+
+</html>

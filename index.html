@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body data-guest="">
+
+    <!-- COVER UNDANGAN -->
+    <section class="cover" id="cover">
+        <div class="cover-card" aria-label="Pembuka undangan pernikahan">
+            <div class="cover-left">
+                <img class="cover-photo" id="coverPhoto" alt="" aria-hidden="true" hidden>
+                <div class="floral floral-top"></div>
+                <div class="save-date">
+                    <div class="wreath" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <p>Save</p>
+                    <p>The</p>
+                    <strong>Date</strong>
+                </div>
+                <div class="floral floral-bottom"></div>
+            </div>
+
+            <div class="cover-right">
+                <div class="floral floral-right"></div>
+                <div class="cover-copy">
+                    <p class="cover-kicker">THE WEDDING CELEBRATION OF</p>
+                    <h1 id="names">Memuat nama mempelai...</h1>
+
+                    <p class="cover-event-title" id="coverTitle"></p>
+                    <p class="cover-date" id="coverDate"></p>
+                    <p class="cover-time" id="coverTime"></p>
+                    <p class="cover-address" id="coverAddress"></p>
+
+                    <div class="guest-box">
+                        <p>Kepada Yth.</p>
+                        <h2 id="guestDisplay">Tamu Undangan</h2>
+                    </div>
+
+                    <button type="button" id="openButton">
+                        Buka Undangan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ISI UNDANGAN: 7 SECTION VERTIKAL -->
+    <main id="main" class="hide">
+
+        <!-- SECTION 2: AYAT -->
+        <section class="invite-section verse-section" id="sectionVerse">
+            <p class="section-kicker">BISMILLAHIRRAHMANIRRAHIM</p>
+            <p class="arabic-verse" lang="ar" dir="rtl">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ
+                اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗاِنَّ فِيْ ذٰلِكَ
+                لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
+            <p class="verse-translation">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan
+                pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan
+                Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+            <p class="verse-source">QS. Ar-Rum: 21</p>
+        </section>
+
+        <!-- SECTION 3: MEMPELAI -->
+        <section class="invite-section couple-section" id="sectionCouple">
+            <p class="section-kicker">THE BRIDE & THE GROOM</p>
+            <h2 id="mainNames" class="section-title couple-heading"></h2>
+            <div class="couple-grid single-couple" id="coupleSimple" hidden>
+                <article class="person-card">
+                    <div class="person-monogram" aria-hidden="true">♡</div>
+                    <p class="person-role">THE COUPLE</p>
+                    <h2 id="coupleSingleName"></h2>
+                </article>
+            </div>
+            <div class="couple-grid" id="coupleDetails" hidden>
+                <article class="person-card">
+                    <div class="person-monogram" id="groomInitial">G</div>
+                    <p class="person-role">THE GROOM</p>
+                    <h2 id="groomName"></h2>
+                    <p class="person-parents" id="groomParents"></p>
+                </article>
+                <div class="couple-divider" aria-hidden="true">&</div>
+                <article class="person-card">
+                    <div class="person-monogram" id="brideInitial">B</div>
+                    <p class="person-role">THE BRIDE</p>
+                    <h2 id="brideName"></h2>
+                    <p class="person-parents" id="brideParents"></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 4: JADWAL & TEMPAT -->
+        <section class="invite-section event-section" id="sectionEvents">
+            <p class="section-kicker">SAVE THE DATE</p>
+            <h2 class="section-title">Detail Acara</h2>
+            <div class="event-grid single-event">
+                <article class="event-card">
+                    <p class="event-label">WEDDING CELEBRATION</p>
+                    <h3 id="eventTitle"></h3>
+                    <p class="event-date" id="eventDate"></p>
+                    <p class="event-time" id="eventTime"></p>
+                    <p class="event-place" id="eventAddress"></p>
+                    <div class="event-map-links">
+                        <a class="map-link" id="mapsLink" href="#" target="_blank"
+                            rel="noopener noreferrer">Lihat Google Maps ↗</a>
+                        <a class="map-link" id="akadMaps" href="#" target="_blank"
+                            rel="noopener noreferrer" hidden>Lihat Lokasi Akad ↗</a>
+                        <a class="map-link" id="resepsiMaps" href="#" target="_blank"
+                            rel="noopener noreferrer" hidden>Lihat Lokasi Resepsi ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PREWEDDING -->
+        <section class="invite-section gallery-section" id="sectionGallery">
+            <p class="section-kicker">OUR LITTLE STORY</p>
+            <h2 class="section-title">Moment Bersama</h2>
+            <div class="photo-grid" id="photoGrid">
+                <div class="photo-placeholder" aria-hidden="true"></div>
+                <div class="photo-placeholder" aria-hidden="true"></div>
+                <div class="photo-placeholder" aria-hidden="true"></div>
+                <div class="photo-placeholder" aria-hidden="true"></div>
+                <div class="photo-placeholder" aria-hidden="true"></div>
+                <div class="photo-placeholder" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: COUNTDOWN -->
+        <section class="invite-section countdown-section" id="sectionCountdown">
+            <p class="section-kicker">COUNTING THE DAYS</p>
+            <h2 class="section-title">Menuju Hari Pernikahan</h2>
+            <div class="countdown-grid" aria-live="polite">
+                <div class="countdown-unit"><strong id="countDays">00</strong><span>Hari</span></div>
+                <div class="countdown-unit"><strong id="countHours">00</strong><span>Jam</span></div>
+                <div class="countdown-unit"><strong id="countMinutes">00</strong><span>Menit</span></div>
+                <div class="countdown-unit"><strong id="countSeconds">00</strong><span>Detik</span></div>
+            </div>
+            <p id="countdownMessage" class="countdown-message">Hari istimewa kami segera tiba.</p>
+        </section>
+
+        <!-- SECTION 7: WEDDING GIFT -->
+        <section class="invite-section gift-section" id="sectionGift" hidden>
+            <p class="section-kicker">A TOKEN OF LOVE</p>
+            <h2 class="section-title">Wedding Gift</h2>
+            <p class="section-intro">Doa restu Anda merupakan hadiah terindah bagi kami. Namun, apabila ingin berbagi
+                tanda kasih, dapat melalui informasi berikut.</p>
+            <div class="gift-accounts">
+                <article class="gift-card" id="giftCard1" hidden>
+                    <div class="gift-symbol">♡</div>
+                    <h3 id="giftBank1"></h3>
+                    <p id="giftAccountName1"></p>
+                    <p class="gift-account" id="giftAccountNumber1"></p>
+                    <button type="button" class="copy-gift" data-account-target="giftAccountNumber1" hidden>Salin Nomor Rekening</button>
+                    <p class="gift-status" aria-live="polite"></p>
+                </article>
+                <article class="gift-card" id="giftCard2" hidden>
+                    <div class="gift-symbol">♡</div>
+                    <h3 id="giftBank2"></h3>
+                    <p id="giftAccountName2"></p>
+                    <p class="gift-account" id="giftAccountNumber2"></p>
+                    <button type="button" class="copy-gift" data-account-target="giftAccountNumber2" hidden>Salin Nomor Rekening</button>
+                    <p class="gift-status" aria-live="polite"></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- RSVP DIPERTAHANKAN SEBAGAI FITUR KONFIRMASI -->
+        <section class="invite-section rsvp-section" id="sectionRsvp">
+            <p class="section-kicker">KINDLY RESPOND</p>
+            <div class="card rsvp-card">
+                <h2>Konfirmasi Kehadiran</h2>
+                <form id="rsvpForm">
+                    <input type="text" id="guestInput" placeholder="Nama" required>
+                    <p class="attendance-label">Konfirmasi Kehadiran</p>
+                    <div class="attendance-options">
+                        <button type="button" class="attendance-btn" data-value="Hadir"
+                            aria-pressed="false">Hadir</button>
+                        <button type="button" class="attendance-btn" data-value="Tidak Hadir" aria-pressed="false">Tidak
+                            Hadir</button>
+                    </div>
+                    <input type="hidden" id="attendanceInput" required>
+                    <textarea id="messageInput" placeholder="Ucapan dan doa"></textarea>
+                    <button type="submit" id="submitButton">Kirim RSVP</button>
+                    <p id="rsvpStatus" aria-live="polite"></p>
+                </form>
+            </div>
+            <section class="guestbook" aria-labelledby="guestbookTitle">
+                <div class="guestbook-heading">
+                    <div>
+                        <p class="section-kicker">MESSAGES FROM GUESTS</p>
+                        <h3 id="guestbookTitle">Ucapan &amp; Doa</h3>
+                    </div>
+                    <span id="guestMessageCount">0 ucapan</span>
+                </div>
+                <div id="guestMessages" class="chat-wall" role="log" aria-live="polite"></div>
+                <p id="guestMessageStatus" class="guestbook-status" role="status">
+                    Memuat ucapan...
+                </p>
+            </section>
+            <p class="closing-note">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan
+                memberikan doa restu.</p>
+            <p class="closing-sign">With love, <span id="closingNames">Groom & Bride</span></p>
+        </section>
+
+    </main>
+
+    <nav class="section-dock" id="sectionDock" aria-label="Navigasi undangan" hidden>
+        <a class="dock-link is-active" href="#sectionVerse" data-section="sectionVerse" aria-label="Awal undangan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg>
+        </a>
+        <a class="dock-link" href="#sectionCouple" data-section="sectionCouple" aria-label="Mempelai">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg>
+        </a>
+        <a class="dock-link" href="#sectionEvents" data-section="sectionEvents" aria-label="Detail acara">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+        </a>
+        <a class="dock-link" href="#sectionGallery" data-section="sectionGallery" aria-label="Galeri foto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13" r="4" /></svg>
+        </a>
+        <a class="dock-link" href="#sectionGift" data-section="sectionGift" aria-label="Wedding gift">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.2-3.7L12 7Zm0 0h4.5a2.5 2.5 0 1 0-2.2-3.7L12 7Z" /></svg>
+        </a>
+        <a class="dock-link" href="#sectionRsvp" data-section="sectionRsvp" aria-label="Konfirmasi kehadiran dan ucapan">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" /></svg>
+        </a>
+    </nav>
+
+    <!-- MUSIK -->
+    <audio id="musicPlayer" autoplay muted preload="auto" crossorigin="anonymous"></audio>
+    <div id="musicControls" class="music-controls" hidden>
+        <button type="button" id="musicPrevious" class="music-skip" aria-label="Lagu sebelumnya">‹</button>
+        <button type="button" id="musicToggle" class="music-toggle" aria-label="Putar musik">
+            <span class="music-icon">♫</span>
+            <span class="music-label">Music</span>
+        </button>
+        <button type="button" id="musicNext" class="music-skip" aria-label="Lagu berikutnya">›</button>
+    </div>
+
+    
+<script>
+(function () {
+  const API_URL = window.INVITATION_API_URL || 'https://script.google.com/macros/s/AKfycbzm5tY7fGcCipQQrD2BbvgavrQ9H2Ap5hmGsqTGqSPFJ9wWwuj0-rZvZNXkWNfLWYVIsA/exec';
+  window.INVITATION_API_URL = API_URL;
+  window.apiCall = function(action, payload) {
+    return new Promise((resolve, reject) => {
+      const callback = 'gas_cb_' + Math.random().toString(36).slice(2);
+      const timer = setTimeout(() => { cleanup(); reject(new Error('Koneksi API timeout.')); }, 25000);
+      function cleanup(){ clearTimeout(timer); delete window[callback]; script.remove(); }
+      window[callback] = function(result) {
+        cleanup();
+        if (result && result.ok) resolve(result.data);
+        else reject(new Error(result && result.error ? result.error : 'Permintaan gagal.'));
+      };
+      const script = document.createElement('script');
+      const params = new URLSearchParams({ action, callback });
+      if (payload !== undefined) params.set('payload', JSON.stringify(payload));
+      const session = localStorage.getItem('inv_admin_session');
+      if (session) params.set('session', session);
+      script.onerror = () => { cleanup(); reject(new Error('Tidak dapat menghubungi backend Apps Script.')); };
+      script.src = API_URL + '?' + params.toString();
+      document.head.appendChild(script);
+    });
+  };
+  // Compatibility layer for existing google.script.run calls in the invitation UI.
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  window.google.script.run = new Proxy({}, {
+    get(_, method) {
+      if (method === 'withSuccessHandler') return fn => { window.__gasSuccess = fn; return window.google.script.run; };
+      if (method === 'withFailureHandler') return fn => { window.__gasFailure = fn; return window.google.script.run; };
+      return (...args) => {
+        const success = window.__gasSuccess, failure = window.__gasFailure;
+        window.__gasSuccess = window.__gasFailure = null;
+        apiCall(method, args.length ? args[0] : undefined)
+          .then(v => success && success(v))
+          .catch(e => failure ? failure(e) : console.error(e));
+      };
+    }
+  });
+})();
+</script>
+
+<script>
+        // =====================================
+        // INITIALIZATION
+        // =====================================
+
+        const guestToken =
+            new URLSearchParams(window.location.search).get('token') || '';
+
+        const guestName =
+            new URLSearchParams(window.location.search).get('to') || '';
+
+        const elements = {
+            cover: document.getElementById('cover'),
+            main: document.getElementById('main'),
+            sectionDock: document.getElementById('sectionDock'),
+            sectionVerse: document.getElementById('sectionVerse'),
+
+            names: document.getElementById('names'),
+            guestDisplay: document.getElementById('guestDisplay'),
+            mainNames: document.getElementById('mainNames'),
+
+            coverTitle: document.getElementById('coverTitle'),
+            coverDate: document.getElementById('coverDate'),
+            coverTime: document.getElementById('coverTime'),
+            coverAddress: document.getElementById('coverAddress'),
+            coverPhoto: document.getElementById('coverPhoto'),
+
+            eventTitle: document.getElementById('eventTitle'),
+            eventDate: document.getElementById('eventDate'),
+            eventTime: document.getElementById('eventTime'),
+            eventAddress: document.getElementById('eventAddress'),
+            mapsLink: document.getElementById('mapsLink'),
+            akadMaps: document.getElementById('akadMaps'),
+            resepsiMaps: document.getElementById('resepsiMaps'),
+            sectionEvents: document.getElementById('sectionEvents'),
+            sectionCountdown: document.getElementById('sectionCountdown'),
+
+            coupleSimple: document.getElementById('coupleSimple'),
+            coupleSingleName: document.getElementById('coupleSingleName'),
+            coupleDetails: document.getElementById('coupleDetails'),
+            groomInitial: document.getElementById('groomInitial'),
+            groomName: document.getElementById('groomName'),
+            groomParents: document.getElementById('groomParents'),
+            brideInitial: document.getElementById('brideInitial'),
+            brideName: document.getElementById('brideName'),
+            brideParents: document.getElementById('brideParents'),
+
+            sectionGallery: document.getElementById('sectionGallery'),
+            photoGrid: document.getElementById('photoGrid'),
+            sectionGift: document.getElementById('sectionGift'),
+
+            openButton: document.getElementById('openButton'),
+            closingNames: document.getElementById('closingNames'),
+
+            rsvpForm: document.getElementById('rsvpForm'),
+            guestInput: document.getElementById('guestInput'),
+            attendanceInput: document.getElementById('attendanceInput'),
+            messageInput: document.getElementById('messageInput'),
+            submitButton: document.getElementById('submitButton'),
+            rsvpStatus: document.getElementById('rsvpStatus'),
+            guestMessages: document.getElementById('guestMessages'),
+            guestMessageCount: document.getElementById('guestMessageCount'),
+            guestMessageStatus: document.getElementById('guestMessageStatus'),
+
+            musicPlayer: document.getElementById('musicPlayer')
+        };
+
+        elements.sectionDock.addEventListener('click', function (event) {
+            const link = event.target.closest('.dock-link');
+            if (!link || link.hidden) return;
+
+            event.preventDefault();
+            const target = document.getElementById(link.dataset.section);
+            if (target && !target.hidden) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        // Nama tamu dari URL
+        elements.guestDisplay.textContent =
+            guestName || 'Tamu Undangan';
+
+        elements.guestInput.value = guestName;
+
+
+        // =====================================
+        // LOAD DATA FROM GOOGLE SHEETS
+        // =====================================
+
+        function setMapLink(anchor, url) {
+            if (url) {
+                anchor.href = url;
+                anchor.hidden = false;
+            } else {
+                anchor.hidden = true;
+            }
+        }
+
+        function setText(element, value) {
+            const text = value == null ? '' : String(value).trim();
+            element.textContent = text;
+            element.hidden = !text;
+            return text;
+        }
+
+        function settingValue(data, key) {
+            const value = data[key];
+            return value == null ? '' : String(value).trim();
+        }
+
+        function combineEventValues(first, second, generalValue) {
+            if (first && second && first === second) {
+                return first;
+            }
+
+            const values = [];
+            if (first) values.push('Akad: ' + first);
+            if (second) values.push('Resepsi: ' + second);
+
+            return values.join(' · ') || generalValue;
+        }
+
+        function combineEventAddress(akadAddress, resepsiAddress, generalAddress) {
+            const address = akadAddress || resepsiAddress || generalAddress;
+            return address ? 'Akad & Resepsi: ' + address : '';
+        }
+
+        let countdownTimer = null;
+        let musicPlaylist = [];
+        let currentTrackIndex = 0;
+        let loadedTrackSource = null;
+        let hasLoadedTrack = false;
+
+        function updateMusicControls() {
+            const musicControls = document.getElementById('musicControls');
+            const musicToggle = document.getElementById('musicToggle');
+            const musicLabel = musicToggle.querySelector('.music-label');
+
+            musicControls.hidden = musicPlaylist.length === 0;
+            document.getElementById('musicPrevious').hidden =
+                musicPlaylist.length < 2;
+            document.getElementById('musicNext').hidden =
+                musicPlaylist.length < 2;
+
+            if (musicPlaylist.length > 1) {
+                musicLabel.textContent =
+                    (elements.musicPlayer.muted ? 'Muted ' : 'Music ') +
+                    (currentTrackIndex + 1) + '/' + musicPlaylist.length;
+            } else {
+                musicLabel.textContent =
+                    elements.musicPlayer.muted ? 'Muted' : 'Music';
+            }
+        }
+
+        async function playTrack(index, restartFromBeginning) {
+            if (!musicPlaylist.length) return;
+
+            const nextTrackIndex =
+                (index + musicPlaylist.length) % musicPlaylist.length;
+            const nextTrackSource = musicPlaylist[nextTrackIndex];
+            const trackChanged = !hasLoadedTrack ||
+                nextTrackIndex !== currentTrackIndex ||
+                nextTrackSource !== loadedTrackSource;
+
+            currentTrackIndex = nextTrackIndex;
+            if (trackChanged) {
+                loadedTrackSource = nextTrackSource;
+                hasLoadedTrack = true;
+                elements.musicPlayer.src = nextTrackSource;
+                elements.musicPlayer.load();
+            } else if (
+                restartFromBeginning ||
+                elements.musicPlayer.ended
+            ) {
+                if (elements.musicPlayer.currentTime !== 0) {
+                    elements.musicPlayer.currentTime = 0;
+                }
+            }
+            updateMusicControls();
+
+            try {
+                await elements.musicPlayer.play();
+                musicToggle.classList.add('is-playing');
+                musicToggle.setAttribute('aria-label', 'Jeda musik');
+                updateMusicControls();
+            } catch (error) {
+                musicToggle.classList.remove('is-playing');
+                musicToggle.setAttribute('aria-label', 'Putar musik');
+                if (error.name === 'NotAllowedError') {
+                    document.querySelector('#musicToggle .music-label').textContent =
+                        'Tap to play';
+                } else {
+                    document.querySelector('#musicToggle .music-label').textContent =
+                        'Music unavailable';
+                }
+                console.warn('Musik belum dapat diputar:', error);
+            }
+        }
+
+        function parseCountdownDate(dateText) {
+            const text = String(dateText || '').trim();
+            const isoDate = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            const numericDate = text.match(/^(\d{1,2})[/. -](\d{1,2})[/. -](\d{4})$/);
+            const namedDate = text.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+
+            if (isoDate) {
+                return new Date(
+                    Number(isoDate[1]),
+                    Number(isoDate[2]) - 1,
+                    Number(isoDate[3])
+                );
+            }
+
+            if (numericDate) {
+                return new Date(
+                    Number(numericDate[3]),
+                    Number(numericDate[2]) - 1,
+                    Number(numericDate[1])
+                );
+            }
+
+            if (namedDate) {
+                const months = {
+                    januari: 0, january: 0,
+                    februari: 1, february: 1,
+                    maret: 2, march: 2,
+                    april: 3,
+                    mei: 4, may: 4,
+                    juni: 5, june: 5,
+                    juli: 6, july: 6,
+                    agustus: 7, august: 7,
+                    september: 8,
+                    oktober: 9, october: 9,
+                    november: 10,
+                    desember: 11, december: 11
+                };
+                const month = months[namedDate[2].toLowerCase()];
+                if (month !== undefined) {
+                    return new Date(
+                        Number(namedDate[3]),
+                        month,
+                        Number(namedDate[1])
+                    );
+                }
+            }
+
+            return text ? new Date(text) : new Date('invalid');
+        }
+
+        function calendarDaysUntil(target, now) {
+            const akadDay = Date.UTC(
+                target.getFullYear(),
+                target.getMonth(),
+                target.getDate()
+            );
+            const today = Date.UTC(
+                now.getFullYear(),
+                now.getMonth(),
+                now.getDate()
+            );
+            return Math.max(0, Math.round((akadDay - today) / 86400000));
+        }
+
+        function initCountdown(dateText, timeText) {
+            if (countdownTimer) clearInterval(countdownTimer);
+            const target = parseCountdownDate(dateText);
+            const timeMatch = String(timeText || dateText || '')
+                .match(/(\d{1,2}):(\d{2})/);
+            const ids = ['countDays', 'countHours', 'countMinutes', 'countSeconds'];
+            if (
+                Number.isNaN(target.getTime()) ||
+                !timeMatch ||
+                Number(timeMatch[1]) > 23 ||
+                Number(timeMatch[2]) > 59
+            ) {
+                elements.sectionCountdown.hidden = true;
+                return;
+            }
+            target.setHours(Number(timeMatch[1]), Number(timeMatch[2]), 0, 0);
+            elements.sectionCountdown.hidden = false;
+            function tick() {
+                const now = new Date();
+                const remaining = target.getTime() - now.getTime();
+                if (remaining <= 0) {
+                    ids.forEach(id => document.getElementById(id).textContent = '00');
+                    document.getElementById('countdownMessage').textContent = 'Hari bahagia kami telah tiba.';
+                    clearInterval(countdownTimer);
+                    return;
+                }
+                const days = calendarDaysUntil(target, now);
+                const hours = Math.floor((remaining % 86400000) / 3600000);
+                const minutes = Math.floor((remaining % 3600000) / 60000);
+                const seconds = Math.floor((remaining % 60000) / 1000);
+                [days, hours, minutes, seconds].forEach((n, i) => document.getElementById(ids[i]).textContent = String(n).padStart(2, '0'));
+            }
+            tick();
+            countdownTimer = setInterval(tick, 1000);
+        }
+
+        function renderGuestMessages(messages) {
+            elements.guestMessages.replaceChildren();
+            elements.guestMessageCount.textContent =
+                messages.length + ' ucapan';
+
+            if (!messages.length) {
+                elements.guestMessageStatus.textContent =
+                    'Belum ada ucapan. Jadilah yang pertama mengirim doa.';
+                return;
+            }
+
+            elements.guestMessageStatus.textContent = '';
+            messages.forEach(function (item) {
+                const bubble = document.createElement('article');
+                bubble.className = 'chat-bubble';
+
+                const name = document.createElement('strong');
+                name.className = 'chat-name';
+                name.textContent = item.name;
+
+                const message = document.createElement('p');
+                message.className = 'chat-message';
+                message.textContent = item.message;
+
+                bubble.append(name, message);
+                elements.guestMessages.appendChild(bubble);
+            });
+
+            revealObserver.observeContentObjects(elements.guestMessages);
+        }
+
+        function loadGuestMessages() {
+            elements.guestMessageStatus.textContent = 'Memuat ucapan...';
+
+            google.script.run
+                .withSuccessHandler(renderGuestMessages)
+                .withFailureHandler(function (error) {
+                    elements.guestMessageStatus.textContent =
+                        'Ucapan tidak dapat dimuat: ' + error.message;
+                })
+                .publicRsvpMessages();
+        }
+
+        function loadInvitation() {
+
+            google.script.run
+
+                .withSuccessHandler(function (data) {
+
+                    console.log('Invitation data:', data);
+
+                    const coupleNames = settingValue(data, 'COUPLE_NAMES') ||
+                        settingValue(data, 'names');
+                    const coupleParts = coupleNames.split(/\s*&\s*/).filter(Boolean);
+                    const hasCouplePair = coupleParts.length === 2;
+
+                    setText(elements.names, coupleNames);
+                    setText(elements.mainNames, coupleNames);
+                    setText(elements.closingNames, coupleNames);
+
+                    elements.names.replaceChildren();
+
+                    coupleParts.forEach(function (part, index) {
+                        if (index > 0) {
+                            const ampersand = document.createElement('span');
+                            ampersand.className = 'couple-ampersand';
+                            ampersand.textContent = '&';
+                            elements.names.appendChild(ampersand);
+                        }
+
+                        const name = document.createElement('span');
+                        name.className = 'couple-name';
+                        name.textContent = part.trim();
+                        elements.names.appendChild(name);
+                    });
+
+                    elements.coupleDetails.hidden = !hasCouplePair;
+                    elements.coupleSimple.hidden = hasCouplePair || !coupleNames;
+                    setText(elements.coupleSingleName, coupleNames);
+                    setText(elements.groomName, hasCouplePair ? coupleParts[0] : '');
+                    setText(elements.brideName, hasCouplePair ? coupleParts[1] : '');
+                    setText(elements.groomParents, settingValue(data, 'GROOM_PARENTS'));
+                    setText(elements.brideParents, settingValue(data, 'BRIDE_PARENTS'));
+                    elements.groomInitial.textContent =
+                        hasCouplePair ? coupleParts[0].charAt(0).toUpperCase() : 'G';
+                    elements.brideInitial.textContent =
+                        hasCouplePair ? coupleParts[1].charAt(0).toUpperCase() : 'B';
+
+                    const akadDate = settingValue(data, 'AKAD_DATE');
+                    const akadTime = settingValue(data, 'AKAD_TIME');
+                    const akadAddress = settingValue(data, 'AKAD_ADDRESS');
+                    const akadMaps = settingValue(data, 'AKAD_MAPS_URL');
+                    const resepsiDate = settingValue(data, 'RESEPSI_DATE');
+                    const resepsiTime = settingValue(data, 'RESEPSI_TIME');
+                    const resepsiAddress = settingValue(data, 'RESEPSI_ADDRESS');
+                    const resepsiMaps = settingValue(data, 'RESEPSI_MAPS_URL');
+
+                    const eventTitle = settingValue(data, 'EVENT_TITLE') ||
+                        settingValue(data, 'title');
+                    const eventDate = combineEventValues(
+                        akadDate,
+                        resepsiDate,
+                        settingValue(data, 'date')
+                    );
+                    const eventTime = combineEventValues(
+                        akadTime,
+                        resepsiTime,
+                        settingValue(data, 'time')
+                    );
+                    const eventAddress = combineEventAddress(
+                        akadAddress,
+                        resepsiAddress,
+                        settingValue(data, 'address')
+                    );
+
+                    setText(elements.eventTitle, eventTitle);
+                    setText(elements.eventDate, eventDate);
+                    setText(elements.eventTime, eventTime);
+                    setText(elements.eventAddress, eventAddress);
+                    setText(elements.coverTitle, data.title);
+
+                    setText(elements.coverDate, eventDate);
+                    setText(elements.coverTime, eventTime);
+                    setText(elements.coverAddress, eventAddress);
+
+                    const generalMap = settingValue(data, 'MAPS_URL');
+                    setMapLink(
+                        elements.mapsLink,
+                        akadMaps || resepsiMaps || generalMap
+                    );
+                    setMapLink(elements.akadMaps, '');
+                    setMapLink(elements.resepsiMaps, '');
+                    elements.sectionEvents.hidden = !(
+                        eventTitle || eventDate || eventTime || eventAddress ||
+                        data.maps || akadMaps || resepsiMaps
+                    );
+
+                    const akadDateTime = settingValue(data, 'AKAD_DATETIME');
+                    const countdownDate = akadDate || akadDateTime || data.date || resepsiDate;
+                    const countdownTime = akadDate
+                        ? (akadTime || data.time || resepsiTime)
+                        : (akadDateTime ? '' : (akadTime || data.time || resepsiTime));
+                    initCountdown(countdownDate, countdownTime);
+
+                    const sheetGalleryUrls = settingValue(data, 'GALLERY_IMAGES')
+                        .split(/[\n,;]+/)
+                        .map(url => url.trim())
+                        .filter(url => /^https:\/\//i.test(url));
+                    const photoFrames = Array.from(
+                        elements.photoGrid.querySelectorAll('.photo-placeholder')
+                    );
+                    const repoGalleryUrls = Array.isArray(data.photos)
+                        ? data.photos.filter(url => /^https:\/\//i.test(url))
+                        : [];
+                    const galleryUrls = repoGalleryUrls
+                        .concat(sheetGalleryUrls)
+                        .slice(0, photoFrames.length);
+                    if (galleryUrls.length) {
+                        elements.coverPhoto.src = galleryUrls[0];
+                        elements.coverPhoto.hidden = false;
+                    }
+                    photoFrames.forEach(function (frame, index) {
+                        frame.replaceChildren();
+                        frame.setAttribute('aria-hidden', 'true');
+                        const url = galleryUrls[index];
+                        if (!url) return;
+
+                        const image = document.createElement('img');
+                        image.src = url;
+                        image.alt = 'Foto kenangan ' + (index + 1);
+                        image.loading = 'lazy';
+                        frame.removeAttribute('aria-hidden');
+                        frame.appendChild(image);
+                    });
+                    elements.sectionGallery.hidden = false;
+
+                    const giftSettings = [
+                        {
+                            cardId: 'giftCard1',
+                            bankId: 'giftBank1',
+                            nameId: 'giftAccountName1',
+                            accountId: 'giftAccountNumber1',
+                            bankKey: 'GIFT_BANK',
+                            nameKey: 'GIFT_ACCOUNT_NAME',
+                            accountKey: 'GIFT_ACCOUNT_NUMBER'
+                        },
+                        {
+                            cardId: 'giftCard2',
+                            bankId: 'giftBank2',
+                            nameId: 'giftAccountName2',
+                            accountId: 'giftAccountNumber2',
+                            bankKey: 'GIFT_BANK_2',
+                            nameKey: 'GIFT_ACCOUNT_NAME_2',
+                            accountKey: 'GIFT_ACCOUNT_NUMBER_2'
+                        }
+                    ];
+                    let hasGiftInfo = false;
+                    giftSettings.forEach(function (gift) {
+                        const bank = setText(
+                            document.getElementById(gift.bankId),
+                            settingValue(data, gift.bankKey)
+                        );
+                        const name = setText(
+                            document.getElementById(gift.nameId),
+                            settingValue(data, gift.nameKey)
+                        );
+                        const account = setText(
+                            document.getElementById(gift.accountId),
+                            settingValue(data, gift.accountKey)
+                        );
+                        const card = document.getElementById(gift.cardId);
+                        card.hidden = !(bank || name || account);
+                        card.querySelector('.copy-gift').hidden = !account;
+                        if (!card.hidden) hasGiftInfo = true;
+                    });
+                    elements.sectionGift.hidden = !hasGiftInfo;
+                    document.querySelector(
+                        '.dock-link[data-section="sectionGift"]'
+                    ).hidden = elements.sectionGift.hidden;
+
+                    musicPlaylist = Array.isArray(data.music)
+                        ? data.music
+                        : (data.music ? [data.music] : []);
+
+                    currentTrackIndex = 0;
+                    loadedTrackSource = null;
+                    hasLoadedTrack = false;
+                    updateMusicControls();
+                    if (musicPlaylist.length) {
+                        playTrack(0);
+                    }
+
+                })
+
+                .withFailureHandler(function (error) {
+
+                    console.error('Load invitation error:', error);
+
+                    elements.names.textContent =
+                        'Gagal memuat undangan';
+
+                    alert(
+                        'Gagal mengambil data undangan: ' +
+                        error.message
+                    );
+
+                })
+
+                .publicData();
+
+        }
+
+
+        // =====================================
+        // OPEN INVITATION
+        // =====================================
+
+        elements.openButton.addEventListener('click', function () {
+            if (elements.openButton.disabled) return;
+
+            elements.openButton.disabled = true;
+
+            // PLAY MUSIC
+            if (musicPlaylist.length > 0) {
+                elements.musicPlayer.muted = false;
+                playTrack(currentTrackIndex, true);
+            }
+
+            elements.main.classList.remove('hide');
+            document.body.classList.add('invitation-open');
+            elements.sectionDock.hidden = false;
+            revealObserver.observeElements();
+
+            const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto'
+                : 'smooth';
+            elements.sectionVerse.scrollIntoView({ behavior, block: 'start' });
+        });
+
+        // =====================================
+        // ATTENDANCE BUTTON SELECTION
+        // =====================================
+
+        const attendanceButtons = document.querySelectorAll(
+            '.attendance-btn'
+        );
+
+        attendanceButtons.forEach(button => {
+
+            button.addEventListener('click', function () {
+
+                attendanceButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-pressed', 'false');
+                });
+
+                this.classList.add('active');
+                this.setAttribute('aria-pressed', 'true');
+
+                elements.attendanceInput.value = this.dataset.value;
+
+            });
+
+        });
+
+
+        // =====================================
+        // SUBMIT RSVP
+        // =====================================
+
+        elements.rsvpForm.addEventListener('submit', function (event) {
+
+            event.preventDefault();
+
+            elements.submitButton.disabled = true;
+
+            elements.rsvpStatus.textContent = 'Mengirim RSVP...';
+
+            const payload = {
+                token: guestToken,
+                name: elements.guestInput.value.trim(),
+                attendance: elements.attendanceInput.value,
+                pax: elements.attendanceInput.value === 'Hadir' ? 1 : 0,
+                message: elements.messageInput.value.trim()
+            };
+
+            google.script.run
+
+                .withSuccessHandler(function (result) {
+
+                    elements.rsvpStatus.textContent = result;
+
+                    elements.rsvpForm.reset();
+
+                    elements.guestInput.value = guestName;
+                    elements.attendanceInput.value = '';
+                    attendanceButtons.forEach(function (btn) {
+                        btn.classList.remove('active');
+                        btn.setAttribute('aria-pressed', 'false');
+                    });
+                    elements.submitButton.disabled = false;
+                    loadGuestMessages();
+
+                })
+
+                .withFailureHandler(function (error) {
+
+                    elements.rsvpStatus.textContent =
+                        'Gagal mengirim RSVP: ' + error.message;
+
+                    elements.submitButton.disabled = false;
+
+                })
+
+                .submitRsvp(payload);
+
+        });
+
+
+        document.querySelectorAll('.copy-gift').forEach(function (button) {
+            button.addEventListener('click', async function () {
+                const account = document.getElementById(
+                    button.dataset.accountTarget
+                ).textContent.trim();
+                const status = button.closest('.gift-card').querySelector('.gift-status');
+                try {
+                    await navigator.clipboard.writeText(account);
+                    status.textContent = 'Nomor rekening berhasil disalin.';
+                } catch (error) {
+                    status.textContent = 'Silakan salin nomor rekening secara manual.';
+                }
+            });
+        });
+
+        // =====================================
+        // START APPLICATION
+        // =====================================
+
+        // Konten sudah berada di DOM karena script terletak di akhir body.
+        loadInvitation();
+        loadGuestMessages();
+
+        // Kontrol musik melayang.
+        const musicToggle = document.getElementById('musicToggle');
+        musicToggle.addEventListener('click', async function () {
+            if (!musicPlaylist.length) return;
+
+            if (elements.musicPlayer.muted) {
+                elements.musicPlayer.muted = false;
+                updateMusicControls();
+                if (elements.musicPlayer.paused) {
+                    await playTrack(currentTrackIndex);
+                }
+                return;
+            }
+
+            if (elements.musicPlayer.paused) {
+                await playTrack(currentTrackIndex);
+            } else {
+                elements.musicPlayer.pause();
+                musicToggle.classList.remove('is-playing');
+                musicToggle.setAttribute('aria-label', 'Putar musik');
+                updateMusicControls();
+            }
+        });
+
+        document.getElementById('musicPrevious').addEventListener('click', function () {
+            if (musicPlaylist.length > 1) {
+                playTrack(currentTrackIndex - 1);
+            }
+        });
+
+        document.getElementById('musicNext').addEventListener('click', function () {
+            if (musicPlaylist.length > 1) {
+                playTrack(currentTrackIndex + 1);
+            }
+        });
+
+        elements.musicPlayer.addEventListener('ended', function () {
+            if (musicPlaylist.length > 1) {
+                playTrack(currentTrackIndex + 1);
+            } else if (musicPlaylist.length === 1) {
+                playTrack(0);
+            }
+        });
+
+        // Animasi elemen ketika masuk viewport.
+        const revealObserver = {
+            objectObserver: null,
+            navigationFrame: 0,
+            navigationTracking: false,
+            updateActiveDockLink: function () {
+                const links = Array.from(
+                    document.querySelectorAll('.dock-link:not([hidden])')
+                );
+                const sections = links
+                    .map(link => document.getElementById(link.dataset.section))
+                    .filter(section => section && !section.hidden);
+                if (!sections.length) return;
+
+                const activationPoint = window.innerHeight * 0.4;
+                let activeSection = sections[0];
+                sections.forEach(function (section) {
+                    if (section.getBoundingClientRect().top <= activationPoint) {
+                        activeSection = section;
+                    }
+                });
+
+                links.forEach(function (link) {
+                    const active = link.dataset.section === activeSection.id;
+                    link.classList.toggle('is-active', active);
+                    if (active) {
+                        link.setAttribute('aria-current', 'location');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            },
+            scheduleDockUpdate: function () {
+                if (this.navigationFrame) return;
+                this.navigationFrame = window.requestAnimationFrame(() => {
+                    this.navigationFrame = 0;
+                    this.updateActiveDockLink();
+                });
+            },
+            observeContentObjects: function (root) {
+                const isGuestMessageList = root.id === 'guestMessages';
+                if (
+                    isGuestMessageList &&
+                    !this.objectObserver &&
+                    'IntersectionObserver' in window
+                ) return;
+                const selector = isGuestMessageList
+                    ? '.chat-bubble'
+                    : [
+                        ':scope > .section-kicker',
+                        ':scope > .section-title',
+                        ':scope > .arabic-verse',
+                        ':scope > .verse-translation',
+                        ':scope > .verse-source',
+                        '.person-card',
+                        '.couple-divider',
+                        '.event-card',
+                        '.photo-placeholder',
+                        '.countdown-unit',
+                        ':scope > .countdown-message',
+                        ':scope > .section-intro',
+                        '.gift-card',
+                        ':scope > .rsvp-card',
+                        ':scope > .guestbook',
+                        ':scope > .closing-note',
+                        ':scope > .closing-sign'
+                    ].join(', ');
+                root.querySelectorAll(selector).forEach((element, index) => {
+                    element.classList.add('section-object-animated');
+                    element.style.setProperty(
+                        '--object-reveal-delay',
+                        Math.min(index, 5) * 90 + 'ms'
+                    );
+
+                    if (this.objectObserver) {
+                        this.objectObserver.observe(element);
+                    } else if (!('IntersectionObserver' in window)) {
+                        element.classList.add('object-is-visible');
+                    }
+                });
+            },
+            observeElements: function () {
+                if ('IntersectionObserver' in window) {
+                    if (!this.objectObserver) {
+                        this.objectObserver = new IntersectionObserver((entries) => {
+                            entries.forEach((entry) => {
+                                entry.target.classList.toggle(
+                                    'object-is-visible',
+                                    entry.isIntersecting
+                                );
+                            });
+                        }, { threshold: 0.12 });
+                    }
+                    document.querySelectorAll('#main .invite-section')
+                        .forEach(section => this.observeContentObjects(section));
+                } else {
+                    document.querySelectorAll('#main .invite-section')
+                        .forEach(section => this.observeContentObjects(section));
+                    document.querySelectorAll('#main .section-object-animated')
+                        .forEach(element => element.classList.add('object-is-visible'));
+                }
+
+                if (!this.navigationTracking) {
+                    window.addEventListener('scroll', () => this.scheduleDockUpdate(), {
+                        passive: true
+                    });
+                    window.addEventListener('resize', () => this.scheduleDockUpdate());
+                    this.navigationTracking = true;
+                }
+                this.scheduleDockUpdate();
+            }
+        };
+
+        // Efek parallax ringan untuk ornamen cover selama cover terlihat.
+        window.addEventListener('pointermove', function (event) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const x = (event.clientX / window.innerWidth - 0.5) * 8;
+            const y = (event.clientY / window.innerHeight - 0.5) * 8;
+            document.querySelectorAll('.floral').forEach(function (flower, index) {
+                flower.style.setProperty('--float-x', (x * (index + 1) * 0.25) + 'px');
+                flower.style.setProperty('--float-y', (y * (index + 1) * 0.25) + 'px');
+            });
+        }, { passive: true });
+
+    </script>
+
+</body>
+
+</html>
