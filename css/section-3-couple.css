@@ -1,0 +1,39 @@
+.couple-section {
+    background:
+        linear-gradient(rgba(255, 253, 248, .68), rgba(244, 239, 228, .82)),
+        url("../assets/background/4.png") center / cover no-repeat !important;
+}
+
+.couple-section::before {
+    display: none;
+}
+
+.couple-section .person-card {
+    background: rgba(255, 253, 248, .58);
+    border-radius: 52% 52% 12px 12px;
+    backdrop-filter: blur(3px);
+    animation: couple-card-reveal 1.2s both;
+}
+
+.couple-section .couple-divider {
+    animation: couple-ampersand-turn 1.8s ease both;
+}
+
+.couple-section .person-monogram {
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.couple-section .person-card:hover .person-monogram {
+    transform: scale(1.06);
+    box-shadow: 0 8px 24px rgba(181, 155, 89, .18);
+}
+
+@keyframes couple-card-reveal {
+    from { opacity: 0; transform: translateY(24px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes couple-ampersand-turn {
+    from { opacity: 0; transform: rotate(-12deg) scale(.7); }
+    to { opacity: 1; transform: rotate(0) scale(1); }
+}

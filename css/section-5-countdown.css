@@ -1,0 +1,40 @@
+.countdown-section {
+    background:
+        linear-gradient(rgba(13, 30, 52, .76), rgba(23, 38, 61, .88)),
+        url("../assets/background/6.png") center / cover no-repeat !important;
+}
+
+.countdown-section::after {
+    display: none;
+}
+
+.countdown-section > * {
+    position: relative;
+    z-index: 2;
+}
+
+.countdown-section .countdown-unit {
+    background: rgba(248, 244, 235, .08);
+    backdrop-filter: blur(4px);
+    transition: transform .35s ease;
+}
+
+.countdown-section .countdown-unit:hover {
+    transform: translateY(-5px);
+}
+
+.countdown-unit strong {
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes countdown-ring-pulse {
+    50% { opacity: .45; transform: scale(1.025); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .countdown-section::after,
+    .countdown-section .countdown-unit {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -2,7 +2,15 @@
 <html>
 
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/section-1-cover.css">
+    <link rel="stylesheet" href="./css/section-2-verse.css">
+    <link rel="stylesheet" href="./css/section-3-couple.css">
+    <link rel="stylesheet" href="./css/section-4-event.css">
+    <link rel="stylesheet" href="./css/section-5-countdown.css">
+    <link rel="stylesheet" href="./css/section-6-gallery.css">
+    <link rel="stylesheet" href="./css/section-7-gift.css">
 </head>
 
 <body data-guest="">
@@ -10,9 +18,7 @@
     <!-- COVER UNDANGAN -->
     <section class="cover" id="cover">
         <div class="cover-card" aria-label="Pembuka undangan pernikahan">
-            <div class="cover-left">
-                <img class="cover-photo" id="coverPhoto" alt="" aria-hidden="true" hidden>
-                <div class="floral floral-top"></div>
+            <div class="cover-right">
                 <div class="save-date">
                     <div class="wreath" aria-hidden="true">
                         <span></span><span></span><span></span><span></span>
@@ -21,29 +27,22 @@
                     <p>The</p>
                     <strong>Date</strong>
                 </div>
-                <div class="floral floral-bottom"></div>
-            </div>
+                <p class="cover-kicker">THE WEDDING CELEBRATION OF</p>
+                <h1 id="names">Memuat nama mempelai...</h1>
 
-            <div class="cover-right">
-                <div class="floral floral-right"></div>
-                <div class="cover-copy">
-                    <p class="cover-kicker">THE WEDDING CELEBRATION OF</p>
-                    <h1 id="names">Memuat nama mempelai...</h1>
+                <p class="cover-event-title" id="coverTitle"></p>
+                <p class="cover-date" id="coverDate"></p>
+                <p class="cover-time" id="coverTime"></p>
+                <p class="cover-address" id="coverAddress"></p>
 
-                    <p class="cover-event-title" id="coverTitle"></p>
-                    <p class="cover-date" id="coverDate"></p>
-                    <p class="cover-time" id="coverTime"></p>
-                    <p class="cover-address" id="coverAddress"></p>
-
-                    <div class="guest-box">
-                        <p>Kepada Yth.</p>
-                        <h2 id="guestDisplay">Tamu Undangan</h2>
-                    </div>
-
-                    <button type="button" id="openButton">
-                        Buka Undangan
-                    </button>
+                <div class="guest-box">
+                    <p>Kepada Yth.</p>
+                    <h2 id="guestDisplay">Tamu Undangan</h2>
                 </div>
+
+                <button type="button" id="openButton">
+                    Buka Undangan
+                </button>
             </div>
         </div>
     </section>
@@ -308,8 +307,6 @@
             coverDate: document.getElementById('coverDate'),
             coverTime: document.getElementById('coverTime'),
             coverAddress: document.getElementById('coverAddress'),
-            coverPhoto: document.getElementById('coverPhoto'),
-
             eventTitle: document.getElementById('eventTitle'),
             eventDate: document.getElementById('eventDate'),
             eventTime: document.getElementById('eventTime'),
@@ -739,10 +736,6 @@
                     const galleryUrls = repoGalleryUrls
                         .concat(sheetGalleryUrls)
                         .slice(0, photoFrames.length);
-                    if (galleryUrls.length) {
-                        elements.coverPhoto.src = galleryUrls[0];
-                        elements.coverPhoto.hidden = false;
-                    }
                     photoFrames.forEach(function (frame, index) {
                         frame.replaceChildren();
                         frame.setAttribute('aria-hidden', 'true');

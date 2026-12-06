@@ -1,6 +1,14 @@
 
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&family=Playball&display=swap');
 
+    @font-face {
+        font-family: 'Amoresa';
+        src: url('../assets/fonts/Andrey-Sharonov-Amoresa-Regular.otf') format('opentype');
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+    }
+
     * {
         box-sizing: border-box
     }
@@ -2549,7 +2557,7 @@
 
     .cover {
         background-color: #f3f1eb;
-        background-image: url("https://raw.githubusercontent.com/darknlight495/wedding-assets/main/assets/background/5.webp");
+        background-image: url("../assets/background/2.png");
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -2606,7 +2614,7 @@
     body,
     body.invitation-open {
         background-color: #f3f1eb;
-        background-image: url("https://raw.githubusercontent.com/darknlight495/wedding-assets/main/assets/background/5.webp");
+        background-image: url("../assets/background/2.png");
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
@@ -3085,7 +3093,7 @@
         display: block;
         background:
             linear-gradient(180deg, rgba(20, 34, 50, .04), rgba(20, 34, 50, .2)),
-            url("https://raw.githubusercontent.com/darknlight495/wedding-assets/main/assets/background/5.webp") center / cover no-repeat;
+            url("../assets/background/2.png") center / cover no-repeat;
     }
 
     .cover-left::before {
@@ -3153,7 +3161,7 @@
     .cover-right {
         background:
             linear-gradient(rgba(248, 244, 235, .92), rgba(248, 244, 235, .88)),
-            url("https://raw.githubusercontent.com/darknlight495/wedding-assets/main/assets/background/5.webp") center / cover no-repeat;
+            url("../assets/background/2.png") center / cover no-repeat;
     }
 
     .cover-right .floral-right {
@@ -3266,3 +3274,35 @@
 
 
 [hidden] { display: none !important; }
+
+/* Clean view: remove all decorative floral and gold-frame overlays. */
+.floral,
+.wreath,
+.save-date .wreath,
+.cover-card::after,
+.cover-card::before,
+#main .invite-section::before,
+#main .invite-section::after,
+.person-monogram,
+.couple-divider,
+.event-card::before,
+.event-card::after,
+.gift-card::before,
+.gift-card::after {
+display: none !important;
+content: none !important;
+}
+
+.person-card,
+.event-card,
+.gift-card,
+.rsvp-card,
+.guestbook,
+.countdown-unit,
+.photo-placeholder {
+border-color: rgba(38, 53, 74, .10) !important;
+}
+
+.person-monogram {
+border: 0 !important;
+}

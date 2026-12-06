@@ -1,0 +1,60 @@
+.verse-section {
+    min-height: max(100svh, 930px);
+    padding: clamp(32px, 7vw, 72px) 24px;
+    background: url("../assets/background/3 (2).png") center top / 541px 930px no-repeat !important;
+    background-color: #e8eef4 !important;
+    color: #26354a;
+}
+
+.verse-section::after {
+    display: none;
+}
+
+.verse-section > * {
+    position: relative;
+    z-index: 2;
+}
+
+#main #sectionVerse {
+    color: #26354a;
+}
+
+#main #sectionVerse .section-kicker,
+#main #sectionVerse .verse-source {
+    color: #344b67;
+}
+
+#main #sectionVerse .arabic-verse {
+    width: min(100%, 450px);
+    font-size: clamp(23px, 5.8vw, 34px);
+    line-height: 1.9;
+    color: #26354a;
+}
+
+#main #sectionVerse .verse-translation {
+    width: min(100%, 440px);
+    font-size: clamp(17px, 4vw, 21px);
+    line-height: 1.65;
+    color: #344b67;
+}
+
+.verse-section .arabic-verse {
+    animation: verse-text-rise 1.4s .18s both;
+}
+
+.verse-section .verse-translation {
+    animation: verse-text-rise 1.4s .36s both;
+}
+
+@keyframes verse-text-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .verse-section::after,
+    .verse-section .arabic-verse,
+    .verse-section .verse-translation {
+        animation: none !important;
+    }
+}
