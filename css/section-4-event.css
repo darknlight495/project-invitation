@@ -1,27 +1,4 @@
 .event-section {
-    background:
-        linear-gradient(rgba(255, 253, 248, .74), rgba(247, 243, 234, .88)),
-        url("../assets/background/5.png") center / cover no-repeat !important;
-}
-
-.event-section .event-card {
-    position: relative;
-    background: rgba(255, 253, 248, .88);
-    border-radius: 2px;
-    box-shadow: 0 18px 44px rgba(38, 53, 74, .10);
-}
-
-.event-section .event-card::before,
-.event-section .event-card::after {
-    display: none;
-}
-
-.event-section .map-link {
-    transition: color .25s ease, background .25s ease, transform .25s ease;
-}
-
-.event-section .map-link:hover {
-    background: #26354a;
-    color: #fff;
-    transform: translateY(-2px);
+    background-color: var(--color-white);
+    color: var(--color-ink);
 }

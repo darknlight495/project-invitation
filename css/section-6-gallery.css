@@ -1,38 +1,4 @@
 .gallery-section {
-    background:
-        linear-gradient(rgba(255, 253, 248, .62), rgba(244, 239, 228, .72)),
-        url("../assets/background/7.png") center / cover no-repeat !important;
-}
-
-.gallery-section .photo-grid {
-    padding: 18px;
-    background: rgba(255, 253, 248, .42);
-    backdrop-filter: blur(2px);
-}
-
-.gallery-section .photo-placeholder {
-    overflow: hidden;
-    border: 8px solid rgba(255, 255, 255, .72);
-    background: rgba(250, 247, 240, .88);
-    box-shadow: 0 12px 30px rgba(38, 53, 74, .10);
-}
-
-.gallery-section .photo-placeholder img {
-    transition: transform .65s cubic-bezier(.2, .7, .2, 1);
-}
-
-.gallery-section .photo-placeholder:hover img {
-    transform: scale(1.035);
-}
-
-.gallery-section .photo-placeholder:nth-child(3n + 1) {
-    transform: rotate(-1deg);
-}
-
-.gallery-section .photo-placeholder:nth-child(3n + 2) {
-    transform: translateY(8px);
-}
-
-.gallery-section .photo-placeholder:nth-child(3n) {
-    transform: rotate(1deg);
+    background-color: var(--color-blue-pale);
+    color: var(--color-ink);
 }

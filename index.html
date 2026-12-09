@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./css/section-5-countdown.css">
     <link rel="stylesheet" href="./css/section-6-gallery.css">
     <link rel="stylesheet" href="./css/section-7-gift.css">
+    <link rel="stylesheet" href="./css/invitation-theme.css">
 </head>
 
 <body data-guest="">
@@ -19,17 +20,10 @@
     <section class="cover" id="cover">
         <div class="cover-card" aria-label="Pembuka undangan pernikahan">
             <div class="cover-right">
-                <div class="save-date">
-                    <div class="wreath" aria-hidden="true">
-                        <span></span><span></span><span></span><span></span>
-                    </div>
-                    <p>Save</p>
-                    <p>The</p>
-                    <strong>Date</strong>
-                </div>
+                <p class="cover-monogram" id="coverInitials"></p>
                 <p class="cover-kicker">THE WEDDING CELEBRATION OF</p>
                 <h1 id="names">Memuat nama mempelai...</h1>
-
+                <p class="cover-subtitle">WEDDING INVITATION</p>
                 <p class="cover-event-title" id="coverTitle"></p>
                 <p class="cover-date" id="coverDate"></p>
                 <p class="cover-time" id="coverTime"></p>
@@ -41,7 +35,7 @@
                 </div>
 
                 <button type="button" id="openButton">
-                    Buka Undangan
+                    OPEN INVITATION
                 </button>
             </div>
         </div>
@@ -300,6 +294,7 @@
             sectionVerse: document.getElementById('sectionVerse'),
 
             names: document.getElementById('names'),
+            coverInitials: document.getElementById('coverInitials'),
             guestDisplay: document.getElementById('guestDisplay'),
             mainNames: document.getElementById('mainNames'),
 
@@ -636,6 +631,12 @@
                     const hasCouplePair = coupleParts.length === 2;
 
                     setText(elements.names, coupleNames);
+                    setText(
+                        elements.coverInitials,
+                        coupleParts.map(function (part) {
+                            return part.trim().charAt(0).toUpperCase();
+                        }).join('')
+                    );
                     setText(elements.mainNames, coupleNames);
                     setText(elements.closingNames, coupleNames);
 
